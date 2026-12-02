@@ -65,7 +65,7 @@ export default function Login() {
             ))}
           </Stack>
         </Box>
-        <Typography variant="body2" sx={{ opacity: .7 }}>INFO6150 Assignment 10</Typography>
+        <Typography variant="body2" sx={{ opacity: .7 }}>Kartik Mane: INFO6150 Assignment 10</Typography>
       </Box>
 
       {/* Sign-in form */}
