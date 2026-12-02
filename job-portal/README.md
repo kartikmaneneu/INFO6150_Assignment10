@@ -10,7 +10,7 @@ cp .env.example .env   # VITE_API_URL points to the backend (default http://loca
 npm run dev
 ```
 
-Start the backend in `../INFO6150_Assignment8` first (see the root README).
+Start the backend in `../backend` first (see the root README).
 
 ## Redux store (`src/store`)
 

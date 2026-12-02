@@ -12,8 +12,8 @@
 !.env.example
 
 # Uploaded images (runtime data)
-INFO6150_Assignment8/images/*
-!INFO6150_Assignment8/images/.gitkeep
+backend/images/*
+!backend/images/.gitkeep
 
 # Old copy of Assignment 9 and the assignment brief (not part of this submission)
 INFO6150_Assignment9/

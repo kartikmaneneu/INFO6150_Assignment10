@@ -4,7 +4,7 @@ JobHub is a job portal with two role-based portals. State is managed with **Redu
 
 | Folder | What it is |
 |---|---|
-| [`INFO6150_Assignment8/`](INFO6150_Assignment8) | Backend: Node.js, Express, MongoDB (Mongoose), Swagger |
+| [`backend/`](backend) | Backend: Node.js, Express, MongoDB (Mongoose), Swagger |
 | [`job-portal/`](job-portal) | Frontend: React (Vite), Redux Toolkit, React Router, Material UI |
 
 ## What's new in Assignment 10
@@ -27,7 +27,7 @@ JobHub is a job portal with two role-based portals. State is managed with **Redu
 
 1. Backend:
    ```bash
-   cd INFO6150_Assignment8
+   cd backend
    npm install
    cp .env.example .env    # set MONGO_URI (local MongoDB or Atlas)
    npm run seed            # optional: demo admin, employee and jobs
@@ -41,7 +41,7 @@ JobHub is a job portal with two role-based portals. State is managed with **Redu
    npm run dev             # http://localhost:5173
    ```
 
-`npm run seed` creates these demo accounts (defined in `INFO6150_Assignment8/scripts/seed.js`):
+`npm run seed` creates these demo accounts (defined in `backend/scripts/seed.js`):
 
 | Role | Email | Password |
 |---|---|---|
