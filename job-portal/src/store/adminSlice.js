@@ -3,19 +3,19 @@ import api from '../api/axios';
 
 export const fetchUsers = createAsyncThunk('admin/fetchUsers', async (_, { rejectWithValue }) => {
   try {
-    const response = await api.get('/users');
-    return response.data.users || [];
-  } catch (error) {
-    return rejectWithValue(error.response?.data?.error || 'Unable to fetch users.');
+    const usersResponse = await api.get('/users');
+    return usersResponse.data.users || [];
+  } catch (requestError) {
+    return rejectWithValue(requestError.response?.data?.error || 'Unable to fetch users.');
   }
 });
 
-export const createJob = createAsyncThunk('admin/createJob', async (job, { rejectWithValue }) => {
+export const createJob = createAsyncThunk('admin/createJob', async (jobDetails, { rejectWithValue }) => {
   try {
-    await api.post('/create/job', job);
+    await api.post('/create/job', jobDetails);
     return 'Job added successfully.';
-  } catch (error) {
-    return rejectWithValue(error.response?.data?.error || 'Unable to add job.');
+  } catch (requestError) {
+    return rejectWithValue(requestError.response?.data?.error || 'Unable to add job.');
   }
 });
 

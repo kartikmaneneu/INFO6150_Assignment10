@@ -5,21 +5,21 @@ import AddIcon from '@mui/icons-material/Add';
 import { clearAdminStatus, createJob } from '../../store/adminSlice';
 import PageHeader from '../../components/PageHeader';
 
-const initialJob = { companyName: '', jobTitle: '', description: '', salary: '' };
+const emptyJobForm = { companyName: '', jobTitle: '', description: '', salary: '' };
 
 export default function AddJob() {
-  const [job, setJob] = useState(initialJob);
+  const [jobForm, setJobForm] = useState(emptyJobForm);
   const dispatch = useDispatch();
   const { jobLoading, error, success } = useSelector((state) => state.admin);
 
   useEffect(() => () => { dispatch(clearAdminStatus()); }, [dispatch]);
 
-  const handleChange = (event) => setJob({ ...job, [event.target.name]: event.target.value });
+  const onFieldChange = (event) => setJobForm({ ...jobForm, [event.target.name]: event.target.value });
 
-  const handleSubmit = async (event) => {
+  const onSubmitJob = async (event) => {
     event.preventDefault();
-    const result = await dispatch(createJob(job));
-    if (createJob.fulfilled.match(result)) setJob(initialJob);
+    const submitResult = await dispatch(createJob(jobForm));
+    if (createJob.fulfilled.match(submitResult)) setJobForm(emptyJobForm);
   };
 
   return (
@@ -29,26 +29,26 @@ export default function AddJob() {
         <CardContent sx={{ p: { xs: 3, md: 4 } }}>
           {error && <Alert severity="error" sx={{ mb: 3 }}>{error}</Alert>}
           {success && <Alert severity="success" sx={{ mb: 3 }}>{success}</Alert>}
-          <Box component="form" onSubmit={handleSubmit}>
+          <Box component="form" onSubmit={onSubmitJob}>
             <Grid container spacing={2.5}>
               <Grid size={{ xs: 12, sm: 6 }}>
-                <TextField fullWidth required name="companyName" label="Company Name" value={job.companyName} onChange={handleChange} />
+                <TextField fullWidth required name="companyName" label="Company Name" value={jobForm.companyName} onChange={onFieldChange} />
               </Grid>
               <Grid size={{ xs: 12, sm: 6 }}>
-                <TextField fullWidth required name="jobTitle" label="Job Title" value={job.jobTitle} onChange={handleChange} />
+                <TextField fullWidth required name="jobTitle" label="Job Title" value={jobForm.jobTitle} onChange={onFieldChange} />
               </Grid>
               <Grid size={12}>
-                <TextField fullWidth required multiline minRows={5} name="description" label="Description" value={job.description} onChange={handleChange} />
+                <TextField fullWidth required multiline minRows={5} name="description" label="Description" value={jobForm.description} onChange={onFieldChange} />
               </Grid>
               <Grid size={{ xs: 12, sm: 6 }}>
-                <TextField fullWidth required name="salary" label="Salary (per year)" type="number" value={job.salary} onChange={handleChange}
+                <TextField fullWidth required name="salary" label="Salary (per year)" type="number" value={jobForm.salary} onChange={onFieldChange}
                   slotProps={{
                     input: { startAdornment: <InputAdornment position="start">$</InputAdornment> },
                     htmlInput: { min: 0 },
                   }} />
               </Grid>
               <Grid size={12} sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1.5 }}>
-                <Button onClick={() => setJob(initialJob)} disabled={jobLoading}>Clear</Button>
+                <Button onClick={() => setJobForm(emptyJobForm)} disabled={jobLoading}>Clear</Button>
                 <Button type="submit" variant="contained" startIcon={!jobLoading && <AddIcon />} disabled={jobLoading} sx={{ minWidth: 130 }}>
                   {jobLoading ? <CircularProgress size={22} color="inherit" /> : 'Add Job'}
                 </Button>
