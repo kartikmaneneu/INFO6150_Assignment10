@@ -1,8 +1,12 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Alert, Box, Card, CardContent, Chip, CircularProgress, Grid, Pagination, Typography } from '@mui/material';
-import BusinessIcon from '@mui/icons-material/Business';
+import { Alert, Avatar, Box, Card, CardContent, Chip, CircularProgress, Grid, Pagination, Typography } from '@mui/material';
+import PaymentsIcon from '@mui/icons-material/PaymentsOutlined';
 import { fetchJobs, JOBS_PER_PAGE, setPage } from '../../store/jobsSlice';
+import PageHeader from '../../components/PageHeader';
+import { formatSalary, initials, timeAgo } from '../../utils/format';
+
+const avatarColors = ['#4f46e5', '#0d9488', '#db2777', '#ea580c', '#2563eb', '#7c3aed'];
 
 export default function Jobs() {
   const dispatch = useDispatch();
@@ -17,8 +21,9 @@ export default function Jobs() {
 
   return (
     <Box>
-      <Typography variant="h3" sx={{ fontWeight: 900, mb: 1 }}>Job listings</Typography>
-      <Typography color="text.secondary" sx={{ mb: 4 }}>Open positions posted by JobHub admins.</Typography>
+      <PageHeader title="Job listings" subtitle="Open positions posted by JobHub admins.">
+        {!loading && items.length > 0 && <Chip label={`${items.length} open roles`} color="primary" variant="outlined" />}
+      </PageHeader>
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
       {loading ? (
         <Box sx={{ display: 'grid', placeItems: 'center', py: 8 }}><CircularProgress /></Box>
@@ -27,24 +32,35 @@ export default function Jobs() {
       ) : (
         <>
           <Grid container spacing={3}>
-            {visibleJobs.map((job) => (
+            {visibleJobs.map((job, index) => (
               <Grid size={{ xs: 12, md: 6 }} key={job._id}>
-                <Card sx={{ height: '100%' }}>
-                  <CardContent sx={{ p: 3 }}>
-                    <Typography variant="h5" sx={{ fontWeight: 800, mb: 1 }}>{job.jobTitle}</Typography>
-                    <Chip icon={<BusinessIcon />} label={job.companyName} size="small" color="primary" variant="outlined" sx={{ mb: 2 }} />
-                    <Typography color="text.secondary" sx={{ mb: 2 }}>{job.description}</Typography>
-                    <Typography sx={{ fontWeight: 700, color: 'primary.main' }}>
-                      ${Number(job.salary).toLocaleString()} / year
-                    </Typography>
+                <Card sx={{
+                  height: '100%', transition: 'transform .15s, box-shadow .15s, border-color .15s',
+                  '&:hover': { transform: 'translateY(-3px)', boxShadow: '0 12px 28px rgba(79,70,229,.12)', borderColor: '#c7d2fe' },
+                }}>
+                  <CardContent sx={{ p: 3, display: 'flex', flexDirection: 'column', height: '100%' }}>
+                    <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', mb: 2 }}>
+                      <Avatar variant="rounded" sx={{ bgcolor: avatarColors[((page - 1) * JOBS_PER_PAGE + index) % avatarColors.length], fontWeight: 700, width: 48, height: 48 }}>
+                        {initials(job.companyName)}
+                      </Avatar>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography variant="h6" sx={{ lineHeight: 1.25 }}>{job.jobTitle}</Typography>
+                        <Typography variant="body2" color="text.secondary">{job.companyName}</Typography>
+                      </Box>
+                    </Box>
+                    <Typography color="text.secondary" sx={{ mb: 2.5, flexGrow: 1 }}>{job.description}</Typography>
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
+                      <Chip icon={<PaymentsIcon />} label={`${formatSalary(job.salary)} / year`} sx={{ bgcolor: '#ecfdf5', color: '#047857', '& .MuiChip-icon': { color: '#047857' } }} />
+                      <Typography variant="caption" color="text.secondary">{timeAgo(job.createdAt)}</Typography>
+                    </Box>
                   </CardContent>
                 </Card>
               </Grid>
             ))}
           </Grid>
           {pageCount > 1 && (
-            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-              <Pagination count={pageCount} page={page} color="primary" onChange={(_, value) => dispatch(setPage(value))} />
+            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5 }}>
+              <Pagination count={pageCount} page={page} color="primary" shape="rounded" onChange={(_, value) => dispatch(setPage(value))} />
             </Box>
           )}
         </>

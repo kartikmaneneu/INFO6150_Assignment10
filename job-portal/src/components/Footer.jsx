@@ -2,7 +2,7 @@ import { Box, Typography } from '@mui/material';
 
 export default function Footer() {
   return (
-    <Box component="footer" sx={{ py: 2, borderTop: '1px solid #e5e7eb', textAlign: 'center', color: '#6b7280' }}>
+    <Box component="footer" sx={{ py: 3, borderTop: '1px solid', borderColor: 'divider', textAlign: 'center', color: 'text.secondary', bgcolor: 'background.paper' }}>
       <Typography variant="body2">INFO6150 Assignment 10 · JobHub</Typography>
     </Box>
   );

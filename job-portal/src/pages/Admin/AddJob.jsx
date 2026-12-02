@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Alert, Box, Button, Card, CardContent, CircularProgress, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, Card, CardContent, CircularProgress, Grid, InputAdornment, TextField } from '@mui/material';
+import AddIcon from '@mui/icons-material/Add';
 import { clearAdminStatus, createJob } from '../../store/adminSlice';
+import PageHeader from '../../components/PageHeader';
 
 const initialJob = { companyName: '', jobTitle: '', description: '', salary: '' };
 
@@ -21,21 +23,40 @@ export default function AddJob() {
   };
 
   return (
-    <Card sx={{ maxWidth: 700, mx: 'auto' }}>
-      <CardContent sx={{ p: 4 }}>
-        <Typography variant="h4" sx={{ mb: 3, fontWeight: 800 }}>Add Job</Typography>
-        {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
-        {success && <Alert severity="success" sx={{ mb: 2 }}>{success}</Alert>}
-        <Box component="form" onSubmit={handleSubmit}>
-          <TextField fullWidth required name="companyName" label="Company Name" margin="normal" value={job.companyName} onChange={handleChange} />
-          <TextField fullWidth required name="jobTitle" label="Job Title" margin="normal" value={job.jobTitle} onChange={handleChange} />
-          <TextField fullWidth required multiline rows={4} name="description" label="Description" margin="normal" value={job.description} onChange={handleChange} />
-          <TextField fullWidth required name="salary" label="Salary" type="number" margin="normal" value={job.salary} onChange={handleChange} />
-          <Button type="submit" variant="contained" sx={{ mt: 2 }} disabled={jobLoading}>
-            {jobLoading ? <CircularProgress size={24} color="inherit" /> : 'Add Job'}
-          </Button>
-        </Box>
-      </CardContent>
-    </Card>
+    <Box sx={{ maxWidth: 760, mx: 'auto' }}>
+      <PageHeader title="Add a job" subtitle="New postings appear on the employee Jobs page right away." />
+      <Card>
+        <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+          {error && <Alert severity="error" sx={{ mb: 3 }}>{error}</Alert>}
+          {success && <Alert severity="success" sx={{ mb: 3 }}>{success}</Alert>}
+          <Box component="form" onSubmit={handleSubmit}>
+            <Grid container spacing={2.5}>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <TextField fullWidth required name="companyName" label="Company Name" value={job.companyName} onChange={handleChange} />
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <TextField fullWidth required name="jobTitle" label="Job Title" value={job.jobTitle} onChange={handleChange} />
+              </Grid>
+              <Grid size={12}>
+                <TextField fullWidth required multiline minRows={5} name="description" label="Description" value={job.description} onChange={handleChange} />
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6 }}>
+                <TextField fullWidth required name="salary" label="Salary (per year)" type="number" value={job.salary} onChange={handleChange}
+                  slotProps={{
+                    input: { startAdornment: <InputAdornment position="start">$</InputAdornment> },
+                    htmlInput: { min: 0 },
+                  }} />
+              </Grid>
+              <Grid size={12} sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1.5 }}>
+                <Button onClick={() => setJob(initialJob)} disabled={jobLoading}>Clear</Button>
+                <Button type="submit" variant="contained" startIcon={!jobLoading && <AddIcon />} disabled={jobLoading} sx={{ minWidth: 130 }}>
+                  {jobLoading ? <CircularProgress size={22} color="inherit" /> : 'Add Job'}
+                </Button>
+              </Grid>
+            </Grid>
+          </Box>
+        </CardContent>
+      </Card>
+    </Box>
   );
 }

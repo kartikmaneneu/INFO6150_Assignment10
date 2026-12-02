@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Alert, Box, Card, CardContent, CardMedia, CircularProgress, Grid, Typography } from '@mui/material';
 import BusinessIcon from '@mui/icons-material/Business';
 import { fetchCompanies } from '../../store/companiesSlice';
+import PageHeader from '../../components/PageHeader';
 
 export default function CompanyShowcase() {
   const dispatch = useDispatch();
@@ -14,8 +15,7 @@ export default function CompanyShowcase() {
 
   return (
     <>
-      <Typography variant="h3" sx={{ fontWeight: 900, mb: 1 }}>Company showcase</Typography>
-      <Typography color="text.secondary" sx={{ mb: 4 }}>Meet the teams hiring today.</Typography>
+      <PageHeader title="Company showcase" subtitle="Meet the teams hiring today." />
       {error && <Alert severity="info" sx={{ mb: 3 }}>{error}</Alert>}
       {loading ? (
         <Box sx={{ display: 'grid', placeItems: 'center', py: 8 }}><CircularProgress /></Box>
