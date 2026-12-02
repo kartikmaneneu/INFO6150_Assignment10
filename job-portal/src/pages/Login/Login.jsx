@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Alert, Box, Button, CircularProgress, Snackbar, Stack, TextField, Typography } from '@mui/material';
 import LoginIcon from '@mui/icons-material/Login';
 import WorkOutlineIcon from '@mui/icons-material/WorkOutlineOutlined';
@@ -7,7 +7,7 @@ import BadgeIcon from '@mui/icons-material/BadgeOutlined';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { login as loginAction } from '../../store/authSlice';
-import { setLogoutSuccess } from '../../store/uiSlice';
+import { resetLoginForm, setLogoutSuccess, updateLoginField } from '../../store/uiSlice';
 import { homePathFor } from '../../utils/routes';
 import { brandGradient } from '../../theme';
 
@@ -17,17 +17,21 @@ const highlights = [
 ];
 
 export default function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { loading, error, user } = useSelector((state) => state.auth);
-  const logoutSuccess = useSelector((state) => state.ui.logoutSuccess);
+  const { loginForm, logoutSuccess } = useSelector((state) => state.ui);
+  const { email, password } = loginForm;
 
   // Already signed in: go straight to the right portal.
   useEffect(() => {
     if (user) navigate(homePathFor(user), { replace: true });
   }, [user, navigate]);
+
+  // Never keep the typed password in the store after leaving the login page.
+  useEffect(() => () => { dispatch(resetLoginForm()); }, [dispatch]);
+
+  const onFieldChange = (event) => dispatch(updateLoginField({ field: event.target.name, value: event.target.value }));
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -75,10 +79,10 @@ export default function Login() {
           <Typography color="text.secondary" sx={{ mb: 3 }}>Sign in to your admin or employee portal.</Typography>
           {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
           <Box component="form" onSubmit={handleSubmit}>
-            <TextField fullWidth required label="Email" type="email" margin="normal" value={email}
-              onChange={(event) => setEmail(event.target.value)} autoComplete="email" />
-            <TextField fullWidth required label="Password" type="password" margin="normal" value={password}
-              onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" />
+            <TextField fullWidth required name="email" label="Email" type="email" margin="normal" value={email}
+              onChange={onFieldChange} autoComplete="email" />
+            <TextField fullWidth required name="password" label="Password" type="password" margin="normal" value={password}
+              onChange={onFieldChange} autoComplete="current-password" />
             <Button fullWidth size="large" variant="contained" type="submit" startIcon={!loading && <LoginIcon />}
               sx={{ mt: 3, py: 1.4, background: brandGradient }} disabled={loading}>
               {loading ? <CircularProgress size={24} color="inherit" /> : 'Sign in'}

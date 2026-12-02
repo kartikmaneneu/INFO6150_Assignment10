@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 import { AppBar, Avatar, Box, Button, Container, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, IconButton, Menu, MenuItem, Toolbar, Tooltip, Typography } from '@mui/material';
 import WorkOutlineIcon from '@mui/icons-material/WorkOutlineOutlined';
 import LogoutIcon from '@mui/icons-material/Logout';
@@ -6,7 +6,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../store/authSlice';
-import { setLogoutSuccess } from '../store/uiSlice';
+import { setLogoutDialogOpen, setLogoutSuccess, setNavMenuOpen } from '../store/uiSlice';
 import { brandGradient } from '../theme';
 import { initials } from '../utils/format';
 import Footer from './Footer';
@@ -28,13 +28,19 @@ export default function Layout() {
   const dispatch = useDispatch();
   const user = useSelector((state) => state.auth.user);
   const navigate = useNavigate();
-  const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
-  const [menuAnchor, setMenuAnchor] = useState(null);
+  const { logoutDialogOpen, navMenuOpen } = useSelector((state) => state.ui);
+  // A DOM element can't live in Redux; the store only tracks whether the menu is open.
+  const menuButtonRef = useRef(null);
 
   const isAdmin = user?.type === 'admin';
   const links = isAdmin ? adminLinks : employeeLinks;
 
+  const openLogoutDialog = () => dispatch(setLogoutDialogOpen(true));
+  const closeLogoutDialog = () => dispatch(setLogoutDialogOpen(false));
+  const closeNavMenu = () => dispatch(setNavMenuOpen(false));
+
   const handleLogout = () => {
+    dispatch(setLogoutDialogOpen(false));
     dispatch(logout());
     dispatch(setLogoutSuccess(true));
     navigate('/login', { replace: true });
@@ -45,12 +51,12 @@ export default function Layout() {
       <AppBar position="sticky" elevation={0} color="transparent"
         sx={{ bgcolor: 'rgba(255,255,255,.85)', backdropFilter: 'blur(10px)', borderBottom: '1px solid', borderColor: 'divider' }}>
         <Toolbar sx={{ gap: 1, minHeight: { xs: 64, md: 70 } }}>
-          <IconButton sx={{ display: { xs: 'inline-flex', md: 'none' } }} onClick={(event) => setMenuAnchor(event.currentTarget)} aria-label="Open navigation">
+          <IconButton ref={menuButtonRef} sx={{ display: { xs: 'inline-flex', md: 'none' } }} onClick={() => dispatch(setNavMenuOpen(true))} aria-label="Open navigation">
             <MenuIcon />
           </IconButton>
-          <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)}>
+          <Menu anchorEl={() => menuButtonRef.current} open={navMenuOpen} onClose={closeNavMenu}>
             {links.map(([label, path]) => (
-              <MenuItem key={path} component={NavLink} to={path} end={path === '/'} onClick={() => setMenuAnchor(null)}>{label}</MenuItem>
+              <MenuItem key={path} component={NavLink} to={path} end={path === '/'} onClick={closeNavMenu}>{label}</MenuItem>
             ))}
           </Menu>
 
@@ -89,7 +95,7 @@ export default function Layout() {
               {initials(user?.fullName)}
             </Avatar>
             <Tooltip title="Log out">
-              <IconButton onClick={() => setLogoutDialogOpen(true)} aria-label="Log out" sx={{ border: '1px solid', borderColor: 'divider' }}>
+              <IconButton onClick={openLogoutDialog} aria-label="Log out" sx={{ border: '1px solid', borderColor: 'divider' }}>
                 <LogoutIcon fontSize="small" />
               </IconButton>
             </Tooltip>
@@ -102,13 +108,13 @@ export default function Layout() {
       </Container>
       <Footer />
 
-      <Dialog open={logoutDialogOpen} onClose={() => setLogoutDialogOpen(false)} aria-labelledby="logout-dialog-title">
+      <Dialog open={logoutDialogOpen} onClose={closeLogoutDialog} aria-labelledby="logout-dialog-title">
         <DialogTitle id="logout-dialog-title">Log out?</DialogTitle>
         <DialogContent>
           <DialogContentText>Are you sure you want to log out of JobHub?</DialogContentText>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => setLogoutDialogOpen(false)}>Cancel</Button>
+          <Button onClick={closeLogoutDialog}>Cancel</Button>
           <Button onClick={handleLogout} color="error" variant="contained" autoFocus>Yes, log out</Button>
         </DialogActions>
       </Dialog>

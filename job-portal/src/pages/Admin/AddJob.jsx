@@ -1,25 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Alert, Box, Button, Card, CardContent, CircularProgress, Grid, InputAdornment, TextField } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
-import { clearAdminStatus, createJob } from '../../store/adminSlice';
+import { clearAdminStatus, createJob, resetJobForm, updateJobField } from '../../store/adminSlice';
 import PageHeader from '../../components/PageHeader';
 
-const emptyJobForm = { companyName: '', jobTitle: '', description: '', salary: '' };
-
 export default function AddJob() {
-  const [jobForm, setJobForm] = useState(emptyJobForm);
   const dispatch = useDispatch();
-  const { jobLoading, error, success } = useSelector((state) => state.admin);
+  const { jobForm, jobLoading, error, success } = useSelector((state) => state.admin);
 
-  useEffect(() => () => { dispatch(clearAdminStatus()); }, [dispatch]);
+  // Leaving the page clears messages and the draft form.
+  useEffect(() => () => {
+    dispatch(clearAdminStatus());
+    dispatch(resetJobForm());
+  }, [dispatch]);
 
-  const onFieldChange = (event) => setJobForm({ ...jobForm, [event.target.name]: event.target.value });
+  const onFieldChange = (event) => dispatch(updateJobField({ field: event.target.name, value: event.target.value }));
 
-  const onSubmitJob = async (event) => {
+  // The form is reset by the createJob.fulfilled reducer.
+  const onSubmitJob = (event) => {
     event.preventDefault();
-    const submitResult = await dispatch(createJob(jobForm));
-    if (createJob.fulfilled.match(submitResult)) setJobForm(emptyJobForm);
+    dispatch(createJob(jobForm));
   };
 
   return (
@@ -48,7 +49,7 @@ export default function AddJob() {
                   }} />
               </Grid>
               <Grid size={12} sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1.5 }}>
-                <Button onClick={() => setJobForm(emptyJobForm)} disabled={jobLoading}>Clear</Button>
+                <Button onClick={() => dispatch(resetJobForm())} disabled={jobLoading}>Clear</Button>
                 <Button type="submit" variant="contained" startIcon={!jobLoading && <AddIcon />} disabled={jobLoading} sx={{ minWidth: 130 }}>
                   {jobLoading ? <CircularProgress size={22} color="inherit" /> : 'Add Job'}
                 </Button>
