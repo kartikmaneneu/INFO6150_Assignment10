@@ -1,0 +1,34 @@
+# Dependencies
+**/node_modules/
+
+# Build output
+**/dist/
+**/build/
+**/coverage/
+
+# Environment files (secrets such as the MongoDB connection string)
+.env
+.env.*
+!.env.example
+
+# Uploaded images (runtime data)
+INFO6150_Assignment8/images/*
+!INFO6150_Assignment8/images/.gitkeep
+
+# Old copy of Assignment 9 and the assignment brief (not part of this submission)
+INFO6150_Assignment9/
+*.pdf
+
+# Local tooling
+.claude/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
