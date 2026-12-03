@@ -1,8 +1,6 @@
 import { useRef } from 'react';
 import { AppBar, Avatar, Box, Button, Container, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, IconButton, Menu, MenuItem, Toolbar, Tooltip, Typography } from '@mui/material';
-import WorkOutlineIcon from '@mui/icons-material/WorkOutlineOutlined';
-import LogoutIcon from '@mui/icons-material/Logout';
-import MenuIcon from '@mui/icons-material/Menu';
+import { LogoutIcon, MenuIcon, WorkOutlineIcon } from './icons';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../store/authSlice';

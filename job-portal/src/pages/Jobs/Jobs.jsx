@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Alert, Avatar, Box, Card, CardContent, Chip, CircularProgress, Grid, Pagination, Typography } from '@mui/material';
-import PaymentsIcon from '@mui/icons-material/PaymentsOutlined';
+import { PaymentsIcon } from '../../components/icons';
 import { fetchJobs, JOBS_PER_PAGE, setPage } from '../../store/jobsSlice';
 import PageHeader from '../../components/PageHeader';
 import { formatSalary, initials, timeAgo } from '../../utils/format';

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Alert, Box, Button, Card, CardContent, CircularProgress, Grid, InputAdornment, TextField } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
+import { AddIcon } from '../../components/icons';
 import { clearAdminStatus, createJob, resetJobForm, updateJobField } from '../../store/adminSlice';
 import PageHeader from '../../components/PageHeader';
 

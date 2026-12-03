@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Box, Button, Chip, Grid, Paper, Typography } from '@mui/material';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import { ArrowForwardIcon } from '../../components/icons';
 import { Link } from 'react-router-dom';
 import { fetchJobs } from '../../store/jobsSlice';
 import { brandGradient } from '../../theme';

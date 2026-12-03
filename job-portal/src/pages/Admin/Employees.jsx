@@ -1,9 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Alert, Avatar, Box, Card, Chip, CircularProgress, Grid, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
-import GroupIcon from '@mui/icons-material/GroupOutlined';
-import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
-import BadgeIcon from '@mui/icons-material/BadgeOutlined';
+import { AdminPanelSettingsIcon, BadgeIcon, GroupIcon } from '../../components/icons';
 import { clearAdminStatus, fetchUsers } from '../../store/adminSlice';
 import PageHeader from '../../components/PageHeader';
 import { initials } from '../../utils/format';

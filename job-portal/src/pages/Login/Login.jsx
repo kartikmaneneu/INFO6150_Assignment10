@@ -1,9 +1,6 @@
 import { useEffect } from 'react';
 import { Alert, Box, Button, CircularProgress, Snackbar, Stack, TextField, Typography } from '@mui/material';
-import LoginIcon from '@mui/icons-material/Login';
-import WorkOutlineIcon from '@mui/icons-material/WorkOutlineOutlined';
-import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
-import BadgeIcon from '@mui/icons-material/BadgeOutlined';
+import { AdminPanelSettingsIcon, BadgeIcon, LoginIcon, WorkOutlineIcon } from '../../components/icons';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { login as loginAction } from '../../store/authSlice';

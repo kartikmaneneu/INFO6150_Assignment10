@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Alert, Box, Button, Card, CardContent, Grid, TextField, Typography } from '@mui/material';
-import SendIcon from '@mui/icons-material/Send';
+import { SendIcon } from '../../components/icons';
 import { setContactSent } from '../../store/uiSlice';
 
 export default function Contact() {

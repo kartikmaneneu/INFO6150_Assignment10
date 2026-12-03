@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Alert, Box, Card, CardContent, CardMedia, CircularProgress, Grid, Typography } from '@mui/material';
-import BusinessIcon from '@mui/icons-material/Business';
+import { BusinessIcon } from '../../components/icons';
 import { fetchCompanies } from '../../store/companiesSlice';
 import PageHeader from '../../components/PageHeader';
 

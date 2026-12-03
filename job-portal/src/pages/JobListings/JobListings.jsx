@@ -1,6 +1,5 @@
 import { Box, Button, Card, CardContent, Chip, Grid, Stack, Typography } from '@mui/material';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import PaymentsIcon from '@mui/icons-material/PaymentsOutlined';
+import { OpenInNewIcon, PaymentsIcon } from '../../components/icons';
 import PageHeader from '../../components/PageHeader';
 import { jobPosts } from '../../data/jobPosts';
 
