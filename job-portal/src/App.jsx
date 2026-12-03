@@ -8,6 +8,7 @@ import Employees from './pages/Admin/Employees';
 import AddJob from './pages/Admin/AddJob';
 import Home from './pages/Home/Home';
 import About from './pages/About/About';
+import JobListings from './pages/JobListings/JobListings';
 import Jobs from './pages/Jobs/Jobs';
 import Contact from './pages/Contact/Contact';
 import CompanyShowcase from './pages/CompanyShowcase/CompanyShowcase';
@@ -35,6 +36,7 @@ function App() {
           <Route element={<ProtectedRoute allowedType="employee" />}>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
+            <Route path="/job-listings" element={<JobListings />} />
             <Route path="/jobs" element={<Jobs />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/companies" element={<CompanyShowcase />} />

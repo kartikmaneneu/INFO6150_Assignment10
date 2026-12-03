@@ -33,7 +33,8 @@ All routes require login. Opening a page for the other role redirects to your ow
 | `/add-job` | Admin | Add Job form → `POST /create/job` |
 | `/` | Employee | Home |
 | `/about` | Employee | About |
-| `/jobs` | Employee | Job listings from `GET /jobs` (cards + pagination) |
+| `/job-listings` | Employee | Assignment 9 Job Listings from `src/data/jobPosts.js` (title, required skills, salary) |
+| `/jobs` | Employee | Posted Jobs from `GET /jobs` (cards + pagination) |
 | `/contact` | Employee | Contact |
 | `/companies` | Employee | Company Showcase |
 
@@ -43,6 +44,7 @@ All routes require login. Opening a page for the other role redirects to your ow
 src/
   api/          Axios instance
   components/   Layout (role-aware navbar), ProtectedRoute, Footer
-  pages/        One folder per page (Admin/, Jobs/, Home/, ...)
+  data/         jobPosts.js (static Assignment 9 job listings)
+  pages/        One folder per page (Admin/, JobListings/, Jobs/, Home/, ...)
   store/        Redux store and slices
 ```

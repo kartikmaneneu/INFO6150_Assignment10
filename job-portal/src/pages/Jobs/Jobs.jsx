@@ -21,7 +21,7 @@ export default function Jobs() {
 
   return (
     <Box>
-      <PageHeader title="Job listings" subtitle="Open positions posted by JobHub admins.">
+      <PageHeader title="Posted jobs" subtitle="Open positions posted by JobHub admins.">
         {!loading && jobList.length > 0 && <Chip label={`${jobList.length} open roles`} color="primary" variant="outlined" />}
       </PageHeader>
       {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}

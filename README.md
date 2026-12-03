@@ -20,7 +20,7 @@ JobHub is a job portal with two role-based portals. State is managed with **Redu
 - All state (auth, users, jobs, company images, UI flags) lives in the Redux store (`job-portal/src/store`).
 - Every route requires login. Unknown routes go to the user's home page.
 - **Admin** can only open `/employees` (table of name, email, type) and `/add-job` (job form → `POST /create/job`).
-- **Employee** can only open the Assignment 9 pages (`/`, `/about`, `/contact`, `/companies`) and `/jobs`, which loads jobs from `GET /jobs` and shows them as cards.
+- **Employee** can only open the Assignment 9 pages (`/`, `/about`, `/job-listings`, `/contact`, `/companies`) and `/jobs` (Posted Jobs), which loads jobs from `GET /jobs` and shows them as cards. `/job-listings` is the Assignment 9 page rendered with `map()` from the frontend `jobPosts` object (title, required skills, salary).
 - Loading spinners during API calls, and pagination on the jobs page (4 per page).
 
 ## Running it

@@ -19,7 +19,8 @@ const adminLinks = [
 const employeeLinks = [
   ['Home', '/'],
   ['About', '/about'],
-  ['Jobs', '/jobs'],
+  ['Job Listings', '/job-listings'],
+  ['Posted Jobs', '/jobs'],
   ['Contact', '/contact'],
   ['Companies', '/companies'],
 ];
